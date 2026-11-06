@@ -20,9 +20,11 @@ object AppColors{
     val PlaceHolder = Color(0xFF98989A)
     val Description = Color(0xFF8787A1)
     val CardStroke = Color(0xFFF2F2F2)
+    val GradientFrom = Color(0xFFFF6480)
+    val GradientTo = Color(0xFFF22E63)
     val Gradient = listOf<Color>(
-        Color(0xFFFF6480),
-        Color(0xFFF22E63)
+        GradientFrom,
+        GradientTo
     )
 }
 
