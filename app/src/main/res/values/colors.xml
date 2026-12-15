@@ -7,4 +7,15 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+<<<<<<< HEAD
+=======
+    <color name="btnText">#8F9BB2</color>
+    <color name="btnBackground">#E9F0F7</color>
+    <color name="btnGradientBgFrom">#FFFFFF</color>
+    <color name="btnGradientBgTo">#E9F0F7</color>
+    <color name="btnBorderGradientFrom">#D6E5F2</color>
+    <color name="btnBorderGradientTo">#FFFFFF4D</color>
+    <color name="btnShadowFirst">#8A9BBD7A</color>
+    <color name="btnShadowSecond">#FFFFFFB2</color>
+>>>>>>> 42d5e2e8e8fd291e4b7559bc7dc3a81bcf70d92e
 </resources>

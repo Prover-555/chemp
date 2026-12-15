@@ -25,3 +25,5 @@ dependencyResolutionManagement {
 rootProject.name = "UiKit"
 include(":app")
 include(":uikit")
+rootProject.name = "Sprint1"
+include(":app")

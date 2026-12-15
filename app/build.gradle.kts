@@ -5,6 +5,7 @@ plugins {
 
 android {
     namespace = "ru.mobile.storybook"
+    namespace = "com.example.sprint1"
     compileSdk {
         version = release(37)
     }
@@ -12,6 +13,8 @@ android {
     defaultConfig {
         applicationId = "ru.mobile.storybook"
         minSdk = 34
+        applicationId = "com.example.sprint1"
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

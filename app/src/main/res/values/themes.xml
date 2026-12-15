@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+<<<<<<< HEAD
     <style name="Theme.UiKit" parent="android:Theme.Material.Light.NoActionBar" />
+=======
+    <style name="Theme.Sprint1" parent="android:Theme.Material.Light.NoActionBar" />
+>>>>>>> 42d5e2e8e8fd291e4b7559bc7dc3a81bcf70d92e
 </resources>

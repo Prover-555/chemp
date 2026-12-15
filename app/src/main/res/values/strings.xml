@@ -1,3 +1,7 @@
 <resources>
+<<<<<<< HEAD
     <string name="app_name">UiKit</string>
+=======
+    <string name="app_name">Sprint1</string>
+>>>>>>> 42d5e2e8e8fd291e4b7559bc7dc3a81bcf70d92e
 </resources>
