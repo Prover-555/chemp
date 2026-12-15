@@ -1,7 +1,5 @@
-package ru.mobile.uikit.internal
+package ru.mobile.uikit.common
 
-import android.media.metrics.Event
-import android.telephony.ims.SipDetails
 import android.util.Log
 
 /**

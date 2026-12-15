@@ -1,42 +1,85 @@
 package ru.mobile.uikit.theme
 
+import android.R
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
+@Immutable
+data class AppColors internal constructor(
+    val Accent: Color,
+    val Accent_inactive: Color,
+    val Black: Color,
+    val White: Color,
+    val Error: Color,
+    val Success: Color,
+    val InputBg: Color,
+    val InputStroke: Color,
+    val InputIcon: Color,
+    val PlaceHolder: Color,
+    val Description: Color,
+    val CardStroke: Color,
+    val GradientFrom: Color,
+    val GradientTo: Color,
+    val Gradient: List<Color> = listOf(GradientFrom, GradientTo),
+    val Pink: Color,
+    val Black_Two: Color,
+    val Pink_inactive: Color = Pink.copy(alpha = 0.35f)
+)
+
+private val MainColors = AppColors(
+    Accent = Color(0xFF2074F2),
+    Accent_inactive = Color(0xFFC5D2FF),
+    Black = Color(0xFF2D2C2C),
+    White = Color(0xFFF7F7F7),
+    Error = Color(0xFFFF4646),
+    Success = Color(0xFF00B412),
+    InputBg = Color(0xFFF7F7FA),
+    InputStroke = Color(0xFFE6E6E6),
+    InputIcon = Color(0xFFBFC7D1),
+    PlaceHolder = Color(0xFF98989A),
+    Description = Color(0xFF8787A1),
+    CardStroke = Color(0xFFF2F2F2),
+    GradientFrom = Color(0xFFFF6480),
+    GradientTo = Color(0xFFF22E63),
+    Pink = Color(0xFFFA5075),
+    Black_Two = Color(0xFF030303)
+)
+
+private val LocalAppColors = staticCompositionLocalOf { MainColors }
 /**
  * Тема приложения: подключает палитру и типографику ко всем компонентам.
  * Дата создания: 03-11-2026
  * Участник - 4
  */
 @Composable
-fun AppTheme(content: @Composable () -> Unit) {
-    val colors = lightColorScheme(
-        primary = AppColors.Accent,           // Используем Accent как основной цвет (кнопки, активные элементы)
-        onPrimary = AppColors.White,          // Текст на кнопках будет белым
-        background = AppColors.White,          // Светлый фон экрана
-        surface = AppColors.White,             // Фон карточек и контейнеров
-        onBackground = AppColors.Black,        // Основной цвет текста на экране
-        onSurface = AppColors.Black,           // Текст внутри карточек
-        error = AppColors.Error,               // Цвет для ошибок (автоматически применится к TextField)
-        outline = AppColors.InputStroke        // Цвет для границ
+fun AppTheme(
+    colors: AppColors = MainColors,
+    typography: AppTypography = AppTypography(),
+    content: @Composable () -> Unit
+) {
+    CompositionLocalProvider(
+        LocalAppColors provides colors,
+        LocalAppTypography provides typography,
+        content = content
     )
+}
 
-    val typography = Typography(
-        bodyLarge = AppTypography.Text_Regular,
-        titleLarge = AppTypography.Title1_Semibold
-    )
+object AppTheme {
+    val colors: AppColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalAppColors.current
 
-    MaterialTheme(
-        colorScheme = colors,
-        typography = typography
-    ) {
-        // Задаем базовый фон для всего приложения, используя цвета из схемы
-        Surface(
-            color = MaterialTheme.colorScheme.background,
-            content = content
-        )
-    }
+    val typography: AppTypography
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalAppTypography.current
 }
