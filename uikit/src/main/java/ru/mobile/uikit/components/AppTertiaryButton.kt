@@ -27,6 +27,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.mobile.uikit.R
+import ru.mobile.uikit.common.AppLoger
 import ru.mobile.uikit.theme.AppTheme
 
 private object AppIcons {
@@ -88,7 +89,10 @@ fun AppTertiaryButton(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 role = Role.Button,
-                onClick = onClick
+                onClick = {
+                    AppLoger.info("AppTertiaryButton", "Нажатие на кнопку", text)
+                    onClick()
+                }
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {

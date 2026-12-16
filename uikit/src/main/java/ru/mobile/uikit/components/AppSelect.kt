@@ -10,6 +10,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ru.mobile.uikit.R
+import ru.mobile.uikit.common.AppLoger
 import ru.mobile.uikit.theme.AppTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -45,7 +46,10 @@ fun AppSelect(
         Column(
             modifier = Modifier
                 .widthIn(min = 147.dp)
-                .clickable { onExpandedChange(true) },
+                .clickable {
+                    AppLoger.info("AppSelect", "Открытие списка", label)
+                    onExpandedChange(true)
+                },
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text(label, style = AppTheme.typography.Caption2_Regular, color = AppTheme.colors.Pink)
@@ -63,6 +67,7 @@ fun AppSelect(
                 DropdownMenuItem(
                     text = { Text(date.formatSelect()) },
                     onClick = {
+                        AppLoger.info("AppSelect", "Выбор даты", date.formatSelect())
                         onSelect(date)
                         onExpandedChange(false)
                     }

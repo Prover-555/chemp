@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.mobile.uikit.R
+import ru.mobile.uikit.common.AppLoger
 import ru.mobile.uikit.common.BottomBarWaveShape
 import ru.mobile.uikit.theme.AppTheme
 
@@ -83,7 +84,10 @@ fun AppBottomBar(
                     modifier = Modifier
                         .offset(x = (item.x - 40.dp) * scale, y = 45.dp * scale)
                         .width(80.dp * scale)
-                        .clickable { onItemSelected(index) },
+                        .clickable {
+                            AppLoger.info("AppBottomBar", "Выбор вкладки", "${item.title} (index=$index)")
+                            onItemSelected(index)
+                        },
                     contentAlignment = Alignment.TopCenter
                 ) {
                     Icon(
@@ -112,7 +116,12 @@ fun AppBottomBar(
                     .size(56.dp * scale)
                     .clip(CircleShape)
                     .border(5.dp * scale, AppTheme.colors.White, CircleShape)
-                    .clickable(onClick = onScheduleClick),
+                    .clickable(
+                        onClick = {
+                            AppLoger.info("AppBottomBar", "Нажатие на центральную кнопку", "Schedule Game")
+                            onScheduleClick()
+                        }
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(

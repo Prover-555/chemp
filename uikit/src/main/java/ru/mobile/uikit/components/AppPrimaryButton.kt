@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import ru.mobile.uikit.common.AppLoger
 import ru.mobile.uikit.theme.AppTheme
 
 /**
@@ -49,7 +50,11 @@ fun AppPrimaryButton(
             .clickable(
                 enabled = enabled,
                 role = Role.Button,
-                onClick = onClick
+                onClick = {
+                    AppLoger.info("AppPrimaryButton", "Нажатие на кнопку", text)
+                    onClick()
+                }
+
             )
             .clip(buttonShape)
             .background(

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.mobile.uikit.R
+import ru.mobile.uikit.common.AppLoger
 import ru.mobile.uikit.theme.AppTheme
 
 /**
@@ -132,7 +133,10 @@ fun AppCard(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         role = Role.Button,
-                        onClick = onClickArrow
+                        onClick = {
+                            AppLoger.info("AppCard", "Переход по карточке", headingText)
+                            onClickArrow()
+                        }
                     )
             )
         }
