@@ -1,6 +1,5 @@
 package ru.mobile.uikit.components
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,6 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import ru.mobile.uikit.R
 import ru.mobile.uikit.common.AppLoger
@@ -35,26 +35,22 @@ import ru.mobile.uikit.theme.AppTheme
  * @param headingText Текст заголовка карточки.
  * @param bodyText Основной текст описания карточки.
  * @param onClickArrow Обработчик нажатия на стрелку перехода.
- * @param imageRes Идентификатор ресурса иллюстрации справа.
  * @param modifier Модификатор для настройки расположения карточки извне.
- * @param imageWidth Базовая ширина иллюстрации (при ширине карточки 315.dp).
- * @param imageHeight Базовая высота иллюстрации (при ширине карточки 315.dp).
- * @param imageEndPadding Базовый отступ иллюстрации от правого края карточки.
- * @param imageBottomPadding Базовый отступ иллюстрации от нижнего края карточки.
+ * @param contentStartPadding Общий отступ от края карточки для блока текста и стрелки перехода.
+ * @param bodyWidth Базовая ширина текста описания (при ширине карточки 315.dp).
  * @param backgroundDecoration Дополнительный слот для фоновых декоративных элементов (например, тени).
+ * @param imageContent Слот для внешней иллюстрации (рисуется под текстом со своими отступами и размерами).
  */
 @Composable
 fun AppCard(
     headingText: String,
     bodyText: String,
     onClickArrow: () -> Unit,
-    @DrawableRes imageRes: Int,
     modifier: Modifier = Modifier,
-    imageWidth: Dp = 112.dp,
-    imageHeight: Dp = 107.dp,
-    imageEndPadding: Dp = 19.dp,
-    imageBottomPadding: Dp = 22.dp,
-    backgroundDecoration: @Composable BoxScope.() -> Unit = {}
+    contentStartPadding: Dp = 24.dp,
+    bodyWidth: Dp = 165.dp,
+    backgroundDecoration: @Composable BoxScope.() -> Unit = {},
+    imageContent: @Composable BoxScope.(scale: Float) -> Unit = {}
 ) {
     BoxWithConstraints(
         modifier = modifier
@@ -73,36 +69,22 @@ fun AppCard(
         ) {
             backgroundDecoration()
 
-            Image(
-                painter = painterResource(imageRes),
-                contentDescription = null,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(
-                        end = imageEndPadding * scale,
-                        bottom = imageBottomPadding * scale
-                    )
-                    .size(
-                        width = imageWidth * scale,
-                        height = imageHeight * scale
-                    )
-            )
+            imageContent(scale)
 
             Column(
-                modifier = Modifier
-                    .width(165.dp * scale)
-                    .padding(
-                        top = 27.dp * scale,
-                        start = 24.dp * scale,
-                        bottom = 33.dp * scale
-                    ),
+                modifier = Modifier.padding(
+                    top = 27.dp * scale,
+                    start = contentStartPadding * scale,
+                    bottom = 33.dp * scale
+                ),
                 verticalArrangement = Arrangement.spacedBy(10.dp * scale)
             ) {
                 Text(
                     text = headingText,
                     style = AppTheme.typography.Caption2_Bold.copy(
                         fontSize = AppTheme.typography.Caption2_Bold.fontSize * scale,
-                        lineHeight = 14.sp * scale
+                        lineHeight = 14.sp * scale,
+                        letterSpacing = (-0.003).em
                     ),
                     color = AppTheme.colors.White,
                     maxLines = 1,
@@ -113,11 +95,12 @@ fun AppCard(
                     style = AppTheme.typography.Caption2_Regular.copy(
                         fontSize = 10.sp * scale,
                         lineHeight = 12.sp * scale,
-                        letterSpacing = (-0.3).sp
+                        letterSpacing = (-0.003).em
                     ),
                     color = AppTheme.colors.White,
                     maxLines = 4,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.width(bodyWidth * scale)
                 )
             }
 
@@ -127,7 +110,10 @@ fun AppCard(
                 tint = AppTheme.colors.White,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 24.dp * scale, bottom = 23.67.dp * scale)
+                    .padding(
+                        start = contentStartPadding * scale,
+                        bottom = 23.67.dp * scale
+                    )
                     .size(width = 14.dp * scale, height = 9.33.dp * scale)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -156,18 +142,28 @@ private fun PreviewAppCard() {
             headingText = "Schedule",
             bodyText = "Easily schedule event/games then find like minded players for battle. You up for it?",
             onClickArrow = {},
-            imageRes = R.drawable.image_card
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.shadow_image_card),
-                tint = AppTheme.colors.GradientFrom,
-                contentDescription = null,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .fillMaxWidth(130.85f / 315f)
-                    .aspectRatio(130.85f / 14.27f)
-                    .offset(x = (-7.15).dp, y = (-16.73).dp)
-            )
-        }
+            backgroundDecoration = {
+                Icon(
+                    painter = painterResource(R.drawable.shadow_image_card),
+                    tint = AppTheme.colors.GradientFrom,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .fillMaxWidth(130.85f / 315f)
+                        .aspectRatio(130.85f / 14.27f)
+                        .offset(x = (-7.15).dp, y = (-16.73).dp)
+                )
+            },
+            imageContent = { scale ->
+                Image(
+                    painter = painterResource(R.drawable.image_card),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 19.dp * scale, bottom = 22.dp * scale)
+                        .size(width = 112.dp * scale, height = 107.dp * scale)
+                )
+            }
+        )
     }
 }

@@ -16,26 +16,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.mobile.uikit.R
 import ru.mobile.uikit.theme.AppTheme
 
-
 /**
- * Адаптивное поле ввода текста с нижней линией и поддержкой ввода телефона.
- * Дата создания: 14-12-2026
+ * Адаптивное поле ввода текста с нижней линией.
+ * Дата создания: 22-12-2026
  * Автор создания: Участник - 4
- *
- * @param value Текущее введённое значение в поле.
- * @param placeHolder Текст-подсказка.
- * @param onValueChanged Событие изменения текста при вводе.
- * @param modifier Модификатор для настройки расположения поля.
- * @param isError Флаг состояния ошибки.
- * @param keyboardOptions Параметры экранной клавиатуры (тип ввода, действия).
- * @param isPhoneNumber Флаг основного поля номера телефона для автоматического подбора ширины.
  */
-
 @Suppress("DEPRECATION")
 @Composable
 fun AppInput(
@@ -43,26 +34,28 @@ fun AppInput(
     placeHolder: String,
     onValueChanged: (String) -> Unit,
     modifier: Modifier = Modifier,
+    inputWidth: Dp = 263.dp,
     isError: Boolean = false,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    isPhoneNumber: Boolean = false
+    isDropdown: Boolean = false,
+    onDropdownClick: (() -> Unit)? = null
 ) {
     val scale = LocalConfiguration.current.screenWidthDp / 375f
     val color = if (isError) AppTheme.colors.Error else AppTheme.colors.Pink
-    val style = AppTheme.typography.Caption2_Regular.copy(lineHeight = 18.sp)
+    val style = AppTheme.typography.Caption2_Regular.copy(
+        fontSize = 12.sp * scale,
+        lineHeight = 18.sp * scale
+    )
     val isPassword = keyboardOptions.keyboardType == KeyboardType.Password
     var passwordVisible by remember { mutableStateOf(false) }
-
-    val width = when {
-        isPhoneNumber -> 210.dp * scale
-        keyboardOptions.keyboardType == KeyboardType.Phone -> 35.dp * scale
-        else -> 263.dp * scale
-    }
 
     BasicTextField(
         value = value,
         onValueChange = onValueChanged,
-        modifier = modifier.size(width, 26.dp * scale),
+        readOnly = isDropdown,
+        modifier = modifier
+            .size(inputWidth * scale, 26.dp * scale)
+            .let { if (isDropdown && onDropdownClick != null) it.clickable(onClick = onDropdownClick) else it },
         singleLine = true,
         keyboardOptions = keyboardOptions,
         visualTransformation = if (isPassword && !passwordVisible) {
@@ -71,8 +64,7 @@ fun AppInput(
             VisualTransformation.None
         },
         textStyle = style.copy(
-            color = if (isError) AppTheme.colors.Error
-            else AppTheme.colors.Black_Two
+            color = if (isError) AppTheme.colors.Error else AppTheme.colors.Black_Two
         ),
         decorationBox = { innerTextField ->
             Column(
@@ -92,14 +84,24 @@ fun AppInput(
                         }
                         innerTextField()
                     }
-                    if (isPassword) {
-                        Icon(
+                    when {
+                        isPassword -> Icon(
                             painter = painterResource(R.drawable.eye_icon),
                             contentDescription = null,
                             tint = AppTheme.colors.Black_Two,
                             modifier = Modifier
-                                .size(16.dp * scale)
+                                .padding(end = 6.dp)
+                                .size(12.dp * scale)
                                 .clickable { passwordVisible = !passwordVisible }
+                        )
+                        isDropdown -> Icon(
+                            painter = painterResource(R.drawable.dropdown_icon),
+                            contentDescription = null,
+                            tint = AppTheme.colors.Pink,
+                            modifier = Modifier
+                                .padding(end = 6.dp)
+                                .size(8.dp * scale)
+                                .clickable { onDropdownClick?.invoke() }
                         )
                     }
                 }
@@ -114,34 +116,24 @@ fun AppInput(
 private fun PreviewAppInput() {
     AppTheme {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-            // 1. Обычное поле (263.dp * scale)
             AppInput(value = "", placeHolder = "Full Name", onValueChanged = {})
-
-            // 2. Строка телефона (56.dp + 16.dp + 191.dp = 263.dp * scale)
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                AppInput(
-                    value = "+234",
-                    placeHolder = "+1",
-                    onValueChanged = {},
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone)
-                )
-                AppInput(
-                    value = "",
-                    placeHolder = "Your Phone",
-                    onValueChanged = {},
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    isPhoneNumber = true
-                )
+                AppInput(value = "+234", placeHolder = "+1", onValueChanged = {}, inputWidth = 35.dp)
+                AppInput(value = "", placeHolder = "Your Phone", onValueChanged = {}, inputWidth = 210.dp)
             }
-
-            // 3. Поле пароля со скрытием символов и иконкой глаза
             AppInput(
                 value = "password123",
                 placeHolder = "Password",
                 onValueChanged = {},
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
             )
+            AppInput(
+                value = "",
+                placeHolder = "Category",
+                onValueChanged = {},
+                isDropdown = true,
+                onDropdownClick = {}
+            )
         }
     }
 }
-
