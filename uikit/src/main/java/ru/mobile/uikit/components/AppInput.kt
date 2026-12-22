@@ -54,7 +54,7 @@ fun AppInput(
     BasicTextField(
         value = value,
         onValueChange = onValueChanged,
-        modifier = modifier.size(width, 28.dp * scale),
+        modifier = modifier.size(width, 26.dp * scale),
         singleLine = true,
         keyboardOptions = keyboardOptions,
         textStyle = style.copy(
