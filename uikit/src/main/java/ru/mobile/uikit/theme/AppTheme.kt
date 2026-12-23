@@ -31,7 +31,8 @@ data class AppColors internal constructor(
     val Gradient: List<Color> = listOf(GradientFrom, GradientTo),
     val Pink: Color,
     val Black_Two: Color,
-    val Pink_inactive: Color = Pink.copy(alpha = 0.35f)
+    val Pink_inactive: Color = Pink.copy(alpha = 0.35f),
+    val Yellow: Color
 )
 
 private val MainColors = AppColors(
@@ -50,7 +51,8 @@ private val MainColors = AppColors(
     GradientFrom = Color(0xFFFF6480),
     GradientTo = Color(0xFFF22E63),
     Pink = Color(0xFFFA5075),
-    Black_Two = Color(0xFF030303)
+    Black_Two = Color(0xFF030303),
+    Yellow = Color(0xFFF4C73E)
 )
 
 private val LocalAppColors = staticCompositionLocalOf { MainColors }
