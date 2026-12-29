@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ru.mobile.uikit.R
 import ru.mobile.uikit.common.AppLoger
@@ -24,18 +25,18 @@ import ru.mobile.uikit.theme.AppTheme
  * @param checked Текущее состояние чекбокса (true — выбран, false — не выбран).
  * @param onCheckedChange Событие, вызываемое при нажатии.
  * @param modifier Модификатор для настройки расположения и отступов.
+ * @param size Размер стороны чекбокса (по умолчанию 14.dp с учётом масштаба экрана).
  */
 @Composable
 fun AppCheckBox(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    size: Dp = 14.dp * (LocalConfiguration.current.screenWidthDp / 375f)
 ) {
-    val scale = LocalConfiguration.current.screenWidthDp / 375f
-
     Box(
         modifier = modifier
-            .size(14.dp * scale)
+            .size(size)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -60,9 +61,8 @@ fun AppCheckBox(
                 contentDescription = null,
                 tint = AppTheme.colors.Pink,
                 modifier = Modifier
-                    .padding(bottom = 1.dp)
-                    .size(7.dp * scale, 5.dp * scale)
-
+                    .padding(bottom = size * (1f / 14f))
+                    .size(size * 0.5f, size * (5f / 14f))
             )
         }
     }
@@ -75,6 +75,7 @@ private fun PreviewCheckBox() {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             AppCheckBox(checked = true, onCheckedChange = {})
             AppCheckBox(checked = false, onCheckedChange = {})
+            AppCheckBox(checked = true, onCheckedChange = {}, size = 10.dp)
         }
     }
 }
