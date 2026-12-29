@@ -41,7 +41,8 @@ data class AppColors internal constructor(
     val Coral: Color,
     val DarkSlate: Color,
     val LightBlue: Color,
-    val Blue: Color
+    val Blue: Color,
+    val MediumGray: Color
 )
 
 private val MainColors = AppColors(
@@ -70,7 +71,8 @@ private val MainColors = AppColors(
     Coral = Color(0xFFFF6978),
     DarkSlate = Color(0xFF1D2125),
     LightBlue = Color(0xFFD2EFFF),
-    Blue = Color(0xFF5FB1DF)
+    Blue = Color(0xFF5FB1DF),
+    MediumGray = Color(0xFFBDBDBD)
 )
 
 private val LocalAppColors = staticCompositionLocalOf { MainColors }
